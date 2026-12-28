@@ -1,480 +1,447 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ivan Alejandro Mendoza Mendoza — Electronics, RF, Embedded &amp; Telecom Engineer</title>
-  <meta name="description" content="Engineering portfolio of Ivan Alejandro Mendoza Mendoza — RF & Reconfigurable Antennas (ISAC), Embedded STM32 & TinyML, Post-Quantum Networking, and Industrial IoT." />
+  <title>IVAN A. MENDOZA — RF · EMBEDDED TINYML · POST-QUANTUM NETWORKS</title>
+  <meta name="description" content="Interactive engineering portfolio of Ivan Alejandro Mendoza Mendoza — 5.2 GHz Reconfigurable ISAC Antennas, STM32 TinyML Glacier Telemetry, and Post-Quantum WAN Benchmarking." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2309090b'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23ff4d1a' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%23c8ff00' stroke-width='2.5'/%3E%3Cline x1='32' y1='4' x2='32' y2='60' stroke='%23ff4d1a' stroke-width='2'/%3E%3Cline x1='4' y1='32' x2='60' y2='32' stroke='%23ff4d1a' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23c8ff00'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a href="#top" class="brand">
-        <span class="brand-dot"></span>
-        <span>Ivan A. Mendoza</span>
+  <!-- Hardware Signal-Lock Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-line">
+        <span class="pre-tag">SYS//INIT</span>
+        <span class="pre-status" id="preStatus">LOCKING 5.20 GHz CARRIER...</span>
+      </div>
+      <div class="preloader-bar"><div class="preloader-fill" id="preFill"></div></div>
+      <div class="preloader-meta">
+        <span>LA PAZ · 16.50°S 68.15°W · 3,650m</span>
+        <span id="prePct">00%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Tactical Precision Cursor (desktop fine pointers) -->
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-preview" id="cursorPreview" aria-hidden="true">
+    <img id="cursorPreviewImg" src="" alt="" />
+  </div>
+
+  <!-- Scroll Progress Rail -->
+  <div class="scroll-rail" aria-hidden="true"><div class="scroll-progress" id="scrollProgress"></div></div>
+
+  <!-- Floating HUD Navigation -->
+  <header class="hud-nav" id="hudNav">
+    <div class="hud-left">
+      <a href="#top" class="hud-brand" data-magnetic>
+        <span class="pulse-led"></span>
+        <span class="mono-id">IAM//26</span>
       </a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
-        <a href="#contact" class="nav-cta">Contact</a>
-      </nav>
+      <span class="hud-divider">/</span>
+      <span class="hud-section-readout" id="sectionReadout">01 · SIGNAL HERO</span>
+    </div>
+
+    <nav class="hud-links" aria-label="Primary navigation">
+      <a href="#work" data-nav="work" data-view-jump="bento"><span>01</span> Work</a>
+      <a href="#work" data-nav="index" data-view-jump="index"><span>02</span> Index</a>
+      <a href="#experience" data-nav="experience"><span>03</span> Track</a>
+      <a href="#stack" data-nav="stack"><span>04</span> Stack</a>
+      <a href="#contact" data-nav="contact"><span>05</span> Signal</a>
+    </nav>
+
+    <div class="hud-controls">
+      <button class="hud-btn" id="cmdBtn" title="Open Command Palette (Ctrl+K)" data-magnetic>
+        <span class="kbd">⌘K</span>
+        <span class="hud-btn-label">JUMP</span>
+      </button>
+      <button class="hud-btn theme-btn" id="themeToggle" title="Switch Dark Lab / Swiss Paper" data-magnetic>
+        <span class="theme-indicator"></span>
+        <span id="themeLabel">LAB</span>
+      </button>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow">Electronics &amp; Telecommunications Engineering · La Paz, Bolivia</div>
-          <h1>Ivan Alejandro<br /><span>Mendoza Mendoza</span></h1>
-          <p class="hero-lead">
-            Designing end-to-end engineering systems spanning <strong>5.2 GHz reconfigurable RF antennas (ISAC)</strong>,
-            <strong>ultra-low-power STM32 + TinyML edge nodes</strong>, <strong>post-quantum WAN protocols</strong>,
-            and <strong>industrial telemetry platforms</strong>.
-          </p>
+    <!-- ==================== 01. KINETIC RF HERO ==================== -->
+    <section class="hero" data-section="01 · SIGNAL HERO">
+      <canvas id="rfCanvas" class="rf-canvas" aria-hidden="true"></canvas>
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
 
-          <div class="hero-badges">
-            <span class="pill pill-accent">Top 2 Worldwide · IEEE HardwAIre 2026</span>
-            <span class="pill">Secretary · IEEE AP-S Bolivia</span>
-            <span class="pill">NASA Space Apps · Galactic Problem Solver</span>
+      <div class="wrap hero-content">
+        <div class="hero-top-strip reveal-up">
+          <div class="telemetry-chip">
+            <span class="dot-live"></span>
+            <span>IEEE HARDWAIRE 2026 · <strong>TOP 2 WORLDWIDE</strong></span>
           </div>
-
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">Explore Featured Projects</a>
-            <a href="https://github.com/alejandrodock" target="_blank" rel="noopener" class="btn btn-ghost">GitHub Profile</a>
-            <a href="https://www.linkedin.com/in/iamendoza1" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
-            <a href="https://orcid.org/0009-0004-7406-1778" target="_blank" rel="noopener" class="btn btn-ghost">ORCID</a>
+          <div class="telemetry-chip">
+            <span>IEEE AP-S BOLIVIA · <strong>CHAPTER SECRETARY</strong></span>
+          </div>
+          <div class="telemetry-chip mono-readout" id="liveBeamReadout">
+            <span>θ = <strong id="beamAngle">+23.0°</strong></span>
+            <span>·</span>
+            <span>G = <strong>+8.87 dBi</strong></span>
+            <span>·</span>
+            <span>NULL = <strong>−35.0 dB</strong></span>
           </div>
         </div>
 
-        <aside class="hero-metrics" aria-label="Key career highlights">
-          <div class="metric-card">
-            <span class="metric-val">Top 2</span>
-            <span class="metric-label">Worldwide — IEEE HardwAIre Challenge 2026 (GlacioGuard TinyML)</span>
+        <div class="hero-headline-wrap">
+          <p class="hero-kicker reveal-up">ELECTRONICS &amp; TELECOMMUNICATIONS ENGINEER · LA PAZ, BOLIVIA</p>
+          <h1 class="hero-title">
+            <span class="line-mask"><span class="line-inner">IVAN ALEJANDRO</span></span>
+            <span class="line-mask"><span class="line-inner title-outline">MENDOZA <em class="accent-slash">/</em> RF &amp; EDGE AI</span></span>
+          </h1>
+        </div>
+
+        <div class="hero-bottom-grid">
+          <div class="hero-manifesto reveal-up">
+            <p>
+              I engineer complete physical-to-cloud systems — from <strong>5.2 GHz reconfigurable ISAC antenna arrays</strong>
+              and <strong>STM32 TinyML glacier nodes</strong> at 5,000 m altitude, to <strong>post-quantum WAN protocols</strong>
+              and <strong>industrial IEC 61724-1 telemetry platforms</strong>.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#work" class="btn-brutal btn-vermilion" data-magnetic>
+                <span>INSPECT SYSTEMS</span>
+                <span class="btn-arrow">↘</span>
+              </a>
+              <a href="https://github.com/alejandrodock" target="_blank" rel="noopener" class="btn-brutal" data-magnetic>
+                <span>GITHUB // 16+ REPOS</span>
+                <span class="btn-arrow">↗</span>
+              </a>
+              <button class="btn-brutal btn-copy" id="copyEmailHero" data-email="iamendoza@ieee.org" data-magnetic>
+                <span id="copyEmailHeroText">IAMENDOZA@IEEE.ORG</span>
+                <span class="btn-arrow">⎘</span>
+              </button>
+            </div>
           </div>
-          <div class="metric-card">
-            <span class="metric-val">39,920</span>
-            <span class="metric-label">Real Post-Quantum TLS/SSH/VPN Handshakes Benchmarked (SHA-256 Verified)</span>
+
+          <!-- Interactive Canvas Mode Switcher Console -->
+          <div class="rf-console reveal-up" aria-label="Interactive live simulation control">
+            <div class="console-header">
+              <span class="console-title">LIVE LAB SIMULATOR</span>
+              <span class="console-hint">MOVE CURSOR TO STEER</span>
+            </div>
+            <div class="console-modes" role="tablist">
+              <button class="mode-btn active" data-mode="beam">
+                <span class="mode-num">01</span>
+                <span class="mode-name">5.2 GHz PHASED ARRAY</span>
+              </button>
+              <button class="mode-btn" data-mode="tinyml">
+                <span class="mode-num">02</span>
+                <span class="mode-name">GLACIOGUARD TINYML</span>
+              </button>
+              <button class="mode-btn" data-mode="pqc">
+                <span class="mode-num">03</span>
+                <span class="mode-name">ML-KEM-768 WAN PULSE</span>
+              </button>
+            </div>
+            <div class="console-stats">
+              <div><small>MODE</small><strong id="simModeLabel">POLARIS-ISAC</strong></div>
+              <div><small>METRIC</small><strong id="simMetricLabel">AR 0.39 dB</strong></div>
+              <div><small>STATUS</small><strong class="volt-text">LOCKED</strong></div>
+            </div>
           </div>
-          <div class="metric-card">
-            <span class="metric-val">+8.87 dBi</span>
-            <span class="metric-label">5.2 GHz Reconfigurable ISAC Array · AR 0.39 dB · −35 dB Null (HFSS)</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-val">16+</span>
-            <span class="metric-label">Open-Source English Engineering Repositories (MIT Licensed)</span>
-          </div>
-        </aside>
+        </div>
+      </div>
+
+      <!-- Kinetic Marquee Ribbon -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track">
+          <span>5.2 GHz ISAC RECONFIGURABLE ARRAY</span><i>✦</i>
+          <span>TOP 2 IEEE HARDWAIRE 2026</span><i>✦</i>
+          <span>39,920 POST-QUANTUM HANDSHAKES</span><i>✦</i>
+          <span>STM32L4 &amp; G4 FREERTOS</span><i>✦</i>
+          <span>TINYML INT8 AUTOENCODER (1.3 KB)</span><i>✦</i>
+          <span>ANSYS HFSS FULL-WAVE 3D</span><i>✦</i>
+          <span>KICAD 4-LAYER RF PCBS</span><i>✦</i>
+          <span>IEC 61724-1 SOLAR TELEMETRY</span><i>✦</i>
+          <span>5.2 GHz ISAC RECONFIGURABLE ARRAY</span><i>✦</i>
+          <span>TOP 2 IEEE HARDWAIRE 2026</span><i>✦</i>
+          <span>39,920 POST-QUANTUM HANDSHAKES</span><i>✦</i>
+          <span>STM32L4 &amp; G4 FREERTOS</span><i>✦</i>
+          <span>TINYML INT8 AUTOENCODER (1.3 KB)</span><i>✦</i>
+          <span>ANSYS HFSS FULL-WAVE 3D</span><i>✦</i>
+          <span>KICAD 4-LAYER RF PCBS</span><i>✦</i>
+          <span>IEC 61724-1 SOLAR TELEMETRY</span><i>✦</i>
+        </div>
       </div>
     </section>
 
-    <!-- About -->
-    <section id="about" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-tag">Profile</span>
-          <h2>Bridging Physical Hardware, RF &amp; Resilient Networks</h2>
+    <!-- ==================== IMPACT METRICS STRIP ==================== -->
+    <section class="kpi-strip">
+      <div class="wrap kpi-grid">
+        <div class="kpi-cell reveal-up">
+          <span class="kpi-idx">01</span>
+          <div class="kpi-num" data-scramble="TOP 2">TOP 2</div>
+          <p>Worldwide finalist — IEEE HardwAIre Challenge 2026 with <strong>GlacioGuard</strong> autonomous TinyML glacier telemetry.</p>
         </div>
-        <div class="about-grid">
-          <p>
-            Trained in <strong>Electronics Engineering (Telecommunications &amp; Networks)</strong> at Universidad Mayor de San Andrés (UMSA)
-            and <strong>Industrial Informatics</strong> at E.I.S. "Pedro Domingo Murillo", I work across the full engineering stack —
-            from schematic capture, Rogers RO4350B / FR-4 PCB design in KiCad, and full-wave ANSYS HFSS electromagnetics,
-            to bare-metal/FreeRTOS STM32 firmware, INT8 TinyML deployment, Linux server hardening, and post-quantum WAN experimentation.
-          </p>
-          <p>
-            As <strong>Secretary of the IEEE Antennas and Propagation Society (AP-S) Bolivia Chapter</strong> and a former
-            <strong>Network Theory Teaching Assistant</strong> (mentoring 70+ students and raising pass rates by 27%) and
-            <strong>IEEE TryEngineering Robotics Mentor</strong> (70 hours), I combine hands-on laboratory rigor with technical leadership
-            and open reproducible science.
-          </p>
+        <div class="kpi-cell reveal-up">
+          <span class="kpi-idx">02</span>
+          <div class="kpi-num" data-scramble="39,920">39,920</div>
+          <p>SHA-256 verified TLS 1.3, SSH, IPsec &amp; WireGuard Post-Quantum handshakes across OpenSSL 3.5 &amp; MikroTik CHR v7.</p>
+        </div>
+        <div class="kpi-cell reveal-up">
+          <span class="kpi-idx">03</span>
+          <div class="kpi-num" data-scramble="+8.87 dBi">+8.87 dBi</div>
+          <p>Full-wave ANSYS HFSS 5.2 GHz ISAC array performance (0.39 dB Axial Ratio, 33 dB CP rejection, −35 dB null).</p>
+        </div>
+        <div class="kpi-cell reveal-up">
+          <span class="kpi-idx">04</span>
+          <div class="kpi-num" data-scramble="+27% / 120+">+27% / 120+</div>
+          <p>Pass-rate gain teaching 70 Network Theory students at UMSA · 120+ Linux incidents &amp; 14 critical security flaws resolved at ABEN.</p>
         </div>
       </div>
     </section>
 
-    <!-- Projects -->
-    <section id="projects" class="section section-alt">
-      <div class="container">
-        <div class="section-head row-between">
+    <!-- ==================== 02. ASYMMETRIC BENTO SHOWCASE ==================== -->
+    <section id="work" class="section" data-section="02 · FLAGSHIP WORK">
+      <div class="wrap">
+        <div class="sec-head reveal-up">
           <div>
-            <span class="section-tag">Selected Work</span>
-            <h2>Featured Open-Source Engineering Portfolio</h2>
+            <span class="sec-num">01 / FLAGSHIP SYSTEMS</span>
+            <h2>ENGINEERED FOR THE FIELD<span class="accent-dot">.</span></h2>
           </div>
-          <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
-            <button class="filter-btn active" data-filter="all">All (14)</button>
-            <button class="filter-btn" data-filter="rf-embedded">RF &amp; Embedded</button>
-            <button class="filter-btn" data-filter="networking">Networking &amp; PQC</button>
-            <button class="filter-btn" data-filter="web-geo">Web &amp; Geospatial</button>
-            <button class="filter-btn" data-filter="labs">Engineering Labs</button>
+          <div class="sec-controls">
+            <div class="filter-pills" id="filterPills" role="tablist">
+              <button class="f-pill active" data-filter="all">ALL [14]</button>
+              <button class="f-pill" data-filter="rf">RF &amp; ANTENNAS</button>
+              <button class="f-pill" data-filter="embedded">EMBEDDED &amp; TINYML</button>
+              <button class="f-pill" data-filter="network">PQC &amp; NETWORKS</button>
+              <button class="f-pill" data-filter="web">WEB &amp; GIS</button>
+              <button class="f-pill" data-filter="labs">LABS</button>
+            </div>
+            <div class="view-switch" aria-label="Toggle layout view">
+              <button class="v-btn active" data-view="bento" title="Visual Bento Grid">BENTO</button>
+              <button class="v-btn" data-view="index" title="Swiss Technical Index">INDEX</button>
+            </div>
           </div>
         </div>
 
-        <div class="projects-grid" id="projectsGrid">
-          <!-- 1. GlacioGuard -->
-          <article class="project-card" data-category="rf-embedded">
-            <div class="card-media">
-              <img src="assets/glacioguard.png" alt="GlacioGuard TinyML 4-slot glacier reconstruction metrics" loading="lazy" />
-              <span class="card-badge">IEEE HART 2026 · Top 2 Worldwide</span>
-            </div>
-            <div class="card-body">
-              <h3>GlacioGuard — TinyML Glacier Monitoring</h3>
-              <p>Autonomous Andean glacier thermal monitoring node on STM32L432KC (4× 1D-CNN INT8 autoencoders, ~1.3 KB Flash) paired with an STM32G431KB 915 MHz LoRa SX1276 gateway.</p>
-              <div class="tech-tags"><span>STM32</span><span>TFLite INT8</span><span>LoRa SX1276</span><span>ERA5-Land</span></div>
-              <a class="card-link" href="https://github.com/alejandrodock/glacioguard-tinyml-glacier-monitoring" target="_blank" rel="noopener">View Repository &rarr;</a>
-            </div>
-          </article>
+        <!-- Bento Grid (Populated dynamically by script.js for crisp filtering + modal inspect) -->
+        <div class="bento-grid" id="bentoGrid"></div>
 
-          <!-- 2. POLARIS-ISAC -->
-          <article class="project-card" data-category="rf-embedded">
-            <div class="card-media">
-              <img src="assets/polaris.png" alt="POLARIS-ISAC 5.2 GHz 3D antenna architecture and layout" loading="lazy" />
-              <span class="card-badge">18th IEEE AP-S SDC</span>
-            </div>
-            <div class="card-body">
-              <h3>POLARIS-ISAC — 5.2 GHz Reconfigurable Array</h3>
-              <p>Polarization- and beam-reconfigurable ISAC receiver (+8.87 dBi, AR 0.39 dB, −35 dB null) with 4-board KiCad RF/PRS/CTRL/LNA hardware, ANSYS HFSS Python scripts, and STM32G431KB control.</p>
-              <div class="tech-tags"><span>ANSYS HFSS</span><span>KiCad RF</span><span>Touchstone</span><span>STM32G4</span></div>
-              <a class="card-link" href="https://github.com/alejandrodock/polaris-isac-reconfigurable-antenna" target="_blank" rel="noopener">View Repository &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 3. PQC WAN Benchmark -->
-          <article class="project-card" data-category="networking">
-            <div class="card-media">
-              <img src="assets/pqc.png" alt="Post-quantum cryptography WAN testbed and fragmentation results" loading="lazy" />
-              <span class="card-badge">39,920 Handshakes</span>
-            </div>
-            <div class="card-body">
-              <h3>Post-Quantum WAN &amp; MikroTik CPE Benchmark</h3>
-              <p>Reproducible Hyper-V/Linux/RouterOS 7 testbed and SHA-256 dataset benchmarking ML-KEM-768 and ML-DSA across TLS 1.3, SSH, IPsec RFC 9370/8784, WireGuard+PSK, and MSS clamping.</p>
-              <div class="tech-tags"><span>OpenSSL 3.5</span><span>strongSwan 6</span><span>MikroTik CHR</span><span>Python/C</span></div>
-              <a class="card-link" href="https://github.com/alejandrodock/pqc-wan-mikrotik-benchmark" target="_blank" rel="noopener">View Repository &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 4. PV Monitoring IEC 61724-1 -->
-          <article class="project-card" data-category="rf-embedded">
-            <div class="card-media">
-              <img src="assets/pv-grafana.png" alt="Live Grafana v4 IEC 61724-1 photovoltaic monitoring dashboard" loading="lazy" />
-              <span class="card-badge">B.Sc. Capstone · IEC 61724-1</span>
-            </div>
-            <div class="card-body">
-              <h3>Industrial PV Monitoring Platform (STM32)</h3>
-              <p>IEC 61724-1 Class B photovoltaic telemetry system combining STM32L432KC FreeRTOS, W5500 Modbus TCP, Huawei SUN2000 RS-485, KiCad Carrier PCB v3.0, and Docker/Zabbix/Grafana.</p>
-              <div class="tech-tags"><span>FreeRTOS</span><span>Modbus TCP</span><span>KiCad PCB</span><span>Zabbix/Grafana</span></div>
-              <a class="card-link" href="https://github.com/alejandrodock/pv-monitoring-iec61724-stm32" target="_blank" rel="noopener">View Repository &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 5. NOC OLT Fast Launcher -->
-          <article class="project-card" data-category="networking">
-            <div class="card-media">
-              <img src="assets/noc-olt.png" alt="NOC OLT Fast Launcher dark mode WinForms interface" loading="lazy" />
-              <span class="card-badge">Telecom NOC Tool</span>
-            </div>
-            <div class="card-body">
-              <h3>NOC OLT Fast Launcher (.NET GPON Engine)</h3>
-              <p>Zero-dependency Windows .NET dark-mode NOC dashboard and RFC-854 Telnet/SSH engine for ZTE C300/TITAN &amp; Softel OLTs with DPAPI encryption, anti-60 s keepalive, and CLI autocomplete.</p>
-              <div class="tech-tags"><span>C# .NET</span><span>GPON/OLT</span><span>DPAPI</span><span>WinForms</span></div>
-              <a class="card-link" href="https://github.com/alejandrodock/noc-olt-fast-launcher" target="_blank" rel="noopener">View Repository &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 6. GeoAlerta Bolivia -->
-          <article class="project-card" data-category="web-geo">
-            <div class="card-media">
-              <img src="assets/geoalerta.webp" alt="GeoAlerta Bolivia Sentinel-2 geospatial mining monitoring layer" loading="lazy" />
-              <span class="card-badge">Gold4Good 2026</span>
-            </div>
-            <div class="card-body">
-              <h3>GeoAlerta Bolivia — Geospatial Mining Monitor</h3>
-              <p>National alluvial mining &amp; environmental alert platform fusing Google Earth Engine Sentinel-1 SAR &amp; Sentinel-2 optical layers with a React/Leaflet 2D/3D viewer and FastAPI backend.</p>
-              <div class="tech-tags"><span>React/TS</span><span>FastAPI</span><span>GEE SAR/S2</span><span>Leaflet</span></div>
-              <a class="card-link" href="https://github.com/alejandrodock/geoalerta-bolivia-mining-monitor" target="_blank" rel="noopener">View Repository &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 7. Raphi NASA -->
-          <article class="project-card" data-category="web-geo">
-            <div class="card-media">
-              <img src="assets/raphi.png" alt="Raphi NASA Space Apps atmospheric conditions dashboard" loading="lazy" />
-              <span class="card-badge">NASA Space Apps</span>
-            </div>
-            <div class="card-body">
-              <h3>Raphi — NASA Air Quality Explorer</h3>
-              <p>Interactive atmospheric conditions, geospatial map, and air-quality forecast web application built for NASA Space Apps Challenge referencing TEMPO, OpenAQ, and NOAA data.</p>
-              <div class="tech-tags"><span>React 18</span><span>TypeScript</span><span>Tailwind</span><span>Leaflet</span></div>
-              <a class="card-link" href="https://github.com/alejandrodock/raphi-nasa-air-quality-explorer" target="_blank" rel="noopener">View Repository &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 8. Telecom & DSP Labs -->
-          <article class="project-card" data-category="labs">
-            <div class="card-media">
-              <img src="assets/huffman.png" alt="Interactive Huffman Coding Binary Tree Visualizer" loading="lazy" />
-              <span class="card-badge">Telecom · DSP · Control</span>
-            </div>
-            <div class="card-body">
-              <h3>Telecommunications, DSP &amp; Control Labs</h3>
-              <p>Python, MATLAB, React &amp; PIC C engineering labs including a React Huffman Tree Visualizer, PyQt SDH Multiplexer, IIR Butterworth/Chebyshev filters, HDB3 encoder, and mobile planner.</p>
-              <div class="tech-tags"><span>Python</span><span>MATLAB</span><span>React</span><span>DSP/SDH</span></div>
-              <a class="card-link" href="https://github.com/alejandrodock/telecom-dsp-engineering-labs" target="_blank" rel="noopener">View Repository &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 9. ULOG -->
-          <article class="project-card" data-category="web-geo">
-            <div class="card-media">
-              <img src="assets/ulog.png" alt="ULOG Logistics Order Management UI" loading="lazy" />
-              <span class="card-badge">React 19 · Vite</span>
-            </div>
-            <div class="card-body">
-              <h3>ULOG — Logistics &amp; Dispatch UI</h3>
-              <p>Modular React 19 + Vite operations console for specialized dispatch order management, carrier assignment, and delivery tracking workflows.</p>
-              <div class="tech-tags"><span>React 19</span><span>Vite 7</span><span>Router v7</span><span>CSS Modules</span></div>
-              <a class="card-link" href="https://github.com/alejandrodock/ulog-logistics-management-ui" target="_blank" rel="noopener">View Repository &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 10. ESP32 AWS IoT -->
-          <article class="project-card compact-card" data-category="rf-embedded">
-            <div class="card-body">
-              <span class="inline-tag">IoT · Cloud</span>
-              <h3>ESP32 AWS IoT Telemetry Dashboard</h3>
-              <p>ESP32 mutual-TLS MQTT (port 8883) environmental sensor node streaming real-time JSON telemetry to an auto-reconnecting React WebSocket dashboard.</p>
-              <div class="tech-tags"><span>ESP32</span><span>AWS IoT Core</span><span>MQTT mTLS</span><span>React</span></div>
-              <a class="card-link" href="https://github.com/alejandrodock/esp32-aws-iot-telemetry-dashboard" target="_blank" rel="noopener">View Repository &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 11. STM32 Blue Pill -->
-          <article class="project-card compact-card" data-category="rf-embedded">
-            <div class="card-body">
-              <span class="inline-tag">Embedded C · HAL</span>
-              <h3>STM32 Blue Pill HAL Starter Labs</h3>
-              <p>Hands-on STM32F103C8T6 + ST-Link V2 bare-metal/STM32CubeHAL labs covering GPIO output, pull-up input debounce, USART1 echo, and 12-bit ADC to 1 kHz PWM dimming.</p>
-              <div class="tech-tags"><span>STM32F103</span><span>CubeHAL</span><span>SWD</span><span>C</span></div>
-              <a class="card-link" href="https://github.com/alejandrodock/stm32-bluepill-hal-starter" target="_blank" rel="noopener">View Repository &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 12. Digital Logic & FPGA -->
-          <article class="project-card compact-card" data-category="labs">
-            <div class="card-body">
-              <span class="inline-tag">FPGA · RTL</span>
-              <h3>Digital Logic &amp; FPGA HDL Labs</h3>
-              <p>Curated VHDL &amp; Verilog RTL laboratory modules: combinational logic, Hamming encoder, 4-bit ALU, flip-flops, Mod/BCD/Gray counters, FSM detectors, RAM/EEPROM, and LCD controller.</p>
-              <div class="tech-tags"><span>VHDL</span><span>Verilog</span><span>Quartus</span><span>FSM</span></div>
-              <a class="card-link" href="https://github.com/alejandrodock/digital-logic-fpga-hdl-labs" target="_blank" rel="noopener">View Repository &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 13. Computer Systems x86 -->
-          <article class="project-card compact-card" data-category="labs">
-            <div class="card-body">
-              <span class="inline-tag">Low-Level Systems</span>
-              <h3>Computer Systems &amp; x86 Assembly Labs</h3>
-              <p>16-bit x86 MASM/DOSBox assembly, Intel 8087 FPU math coprocessor, VGA Mode 13h Bresenham graphics, 8253 PIT timers, PIC ASM, and C (<code>ncurses</code>, <code>SDL2</code>) systems programming.</p>
-              <div class="tech-tags"><span>x86 MASM</span><span>8087 FPU</span><span>C</span><span>ncurses/SDL2</span></div>
-              <a class="card-link" href="https://github.com/alejandrodock/computer-systems-x86-assembly-labs" target="_blank" rel="noopener">View Repository &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 14. Algorithms & Numerical Methods -->
-          <article class="project-card compact-card" data-category="labs">
-            <div class="card-body">
-              <span class="inline-tag">Algorithms · Math</span>
-              <h3>Algorithms &amp; Numerical Methods Labs</h3>
-              <p>C++, Java, Python, and MATLAB coursework covering LU factorization, Gauss–Seidel, Bisection, False Position, Gaussian Quadrature, linked lists/trees, OOP, and KiCad PCB basics.</p>
-              <div class="tech-tags"><span>C++</span><span>Java</span><span>Python</span><span>MATLAB</span></div>
-              <a class="card-link" href="https://github.com/alejandrodock/algorithms-numerical-methods-labs" target="_blank" rel="noopener">View Repository &rarr;</a>
-            </div>
-          </article>
-        </div>
+        <!-- Swiss Technical Index View (Hover image preview follows cursor) -->
+        <div class="swiss-index hidden" id="swissIndex"></div>
       </div>
     </section>
 
-    <!-- Experience -->
-    <section id="experience" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-tag">Track Record</span>
-          <h2>Research, Engineering &amp; Teaching Experience</h2>
+    <!-- ==================== 03. EXPERIENCE & LEADERSHIP ==================== -->
+    <section id="experience" class="section section-lined" data-section="03 · TRACK RECORD">
+      <div class="wrap">
+        <div class="sec-head reveal-up">
+          <div>
+            <span class="sec-num">02 / FIELD &amp; RESEARCH TRACK</span>
+            <h2>EXPERIENCE &amp; IEEE LEADERSHIP<span class="accent-dot">.</span></h2>
+          </div>
+          <p class="sec-sub">Hands-on research in antennas &amp; wireless systems, Linux security hardening, fiber infrastructure, and technical mentorship.</p>
         </div>
 
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-date">May 2025 – Present</div>
-            <div class="timeline-content">
+        <div class="track-list">
+          <article class="track-row reveal-up">
+            <div class="track-period">2025 — PRESENT</div>
+            <div class="track-role">
               <h3>Researcher &amp; Chapter Secretary</h3>
-              <div class="timeline-org">IEEE Antennas and Propagation Society (AP-S), Bolivia Chapter · Student Branch Advisor (UMSA)</div>
-              <p>Lead research in wireless technologies and reconfigurable antenna systems; organize RF, microwave, and emerging-tech workshops across Bolivian universities.</p>
+              <span class="track-org">IEEE Antennas &amp; Propagation Society (AP-S) Bolivia · Advisor, IEEE AP-S UMSA</span>
             </div>
-          </div>
+            <p class="track-desc">Lead RF/microwave and reconfigurable antenna research; coordinate technical workshops on antennas, propagation, and wireless communications across Bolivian universities.</p>
+          </article>
 
-          <div class="timeline-item">
-            <div class="timeline-date">Dec 2025 – Mar 2026</div>
-            <div class="timeline-content">
+          <article class="track-row reveal-up">
+            <div class="track-period">DEC 2025 — MAR 2026</div>
+            <div class="track-role">
               <h3>IT &amp; Network Infrastructure Intern</h3>
-              <div class="timeline-org">Farmacias Chávez · La Paz, Bolivia</div>
-              <p>Configured optical ONTs and enterprise LAN/WAN routers, deployed site VPNs, diagnosed fiber connectivity faults, and monitored critical production services.</p>
+              <span class="track-org">Farmacias Chávez · La Paz, Bolivia</span>
             </div>
-          </div>
+            <p class="track-desc">Provisioned optical ONTs and enterprise LAN/WAN routers, configured site-to-site VPNs, diagnosed fiber connectivity faults, and monitored critical production services.</p>
+          </article>
 
-          <div class="timeline-item">
-            <div class="timeline-date">Nov 2024 – Apr 2025</div>
-            <div class="timeline-content">
-              <h3>Robotics &amp; Networks Laboratory Assistant</h3>
-              <div class="timeline-org">Instituto Tecnológico E.I.S. "Pedro Domingo Murillo" · La Paz, Bolivia</div>
-              <p>Deployed MikroTik RouterOS topologies (VLANs, routing, firewall, QoS, DHCP/DNS/VPN/NAT), managed Proxmox virtualized laboratory VMs, and executed structured cabling.</p>
+          <article class="track-row reveal-up">
+            <div class="track-period">NOV 2024 — APR 2025</div>
+            <div class="track-role">
+              <h3>Robotics &amp; Networks Lab Assistant</h3>
+              <span class="track-org">Instituto Tecnológico E.I.S. "Pedro Domingo Murillo"</span>
             </div>
-          </div>
+            <p class="track-desc">Engineered MikroTik RouterOS laboratory topologies (VLANs, routing, QoS, firewalls, DHCP/DNS/VPN/NAT), deployed Proxmox VM clusters, and installed structured cabling.</p>
+          </article>
 
-          <div class="timeline-item">
-            <div class="timeline-date">Jul 2024 – Dec 2024</div>
-            <div class="timeline-content">
+          <article class="track-row reveal-up">
+            <div class="track-period">JUL 2024 — DEC 2024</div>
+            <div class="track-role">
               <h3>IT &amp; Systems Intern</h3>
-              <div class="timeline-org">Agencia Boliviana de Energía Nuclear (ABEN) · La Paz, Bolivia</div>
-              <p>Administered Linux servers (120+ incidents resolved, 20-minute MTTR), executed vulnerability assessments, and mitigated 14 critical findings (+60% security posture improvement).</p>
+              <span class="track-org">Agencia Boliviana de Energía Nuclear (ABEN)</span>
             </div>
-          </div>
+            <p class="track-desc">Administered high-availability Linux servers resolving <strong>120+ incidents (20 min MTTR)</strong>; led vulnerability assessments mitigating <strong>14 critical flaws (+60% security posture)</strong>.</p>
+          </article>
 
-          <div class="timeline-item">
-            <div class="timeline-date">Jan 2024 – Dec 2024</div>
-            <div class="timeline-content">
+          <article class="track-row reveal-up">
+            <div class="track-period">JAN 2024 — DEC 2024</div>
+            <div class="track-role">
               <h3>Undergraduate Teaching Assistant — Network Theory I</h3>
-              <div class="timeline-org">Universidad Mayor de San Andrés (UMSA) · Faculty of Engineering</div>
-              <p>Instructed 70 engineering students, raised pass rates by 27%, and built an official digital repository with 20+ circuit &amp; network simulation laboratories.</p>
+              <span class="track-org">Universidad Mayor de San Andrés (UMSA) · Faculty of Engineering</span>
+            </div>
+            <p class="track-desc">Mentored <strong>70 engineering students</strong> raising course pass rates by <strong>+27%</strong>; authored an official repository of <strong>20+ circuit &amp; network simulation laboratories</strong>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04. TECHNICAL MATRIX & CREDENTIALS ==================== -->
+    <section id="stack" class="section" data-section="04 · CAPABILITIES">
+      <div class="wrap">
+        <div class="sec-head reveal-up">
+          <div>
+            <span class="sec-num">03 / TECHNICAL ARCHITECTURE</span>
+            <h2>STACK, EDUCATION &amp; HONORS<span class="accent-dot">.</span></h2>
+          </div>
+        </div>
+
+        <div class="matrix-layout">
+          <div class="matrix-col">
+            <div class="cap-box reveal-up">
+              <div class="cap-top"><span class="cap-code">SYS.01</span><h3>RF, Antennas &amp; Embedded Hardware</h3></div>
+              <div class="cap-chips">
+                <span>STM32 (L4 / G4 / F1)</span><span>FreeRTOS</span><span>STM32CubeHAL</span><span>ESP32 / ESP-IDF</span>
+                <span>KiCad 8/9 (4-Layer RF)</span><span>ANSYS HFSS</span><span>Touchstone S-Params</span>
+                <span>VHDL / Verilog (Quartus)</span><span>LoRa SX1276</span><span>Modbus RTU/TCP</span><span>RS-485</span>
+              </div>
+            </div>
+
+            <div class="cap-box reveal-up">
+              <div class="cap-top"><span class="cap-code">SYS.02</span><h3>Post-Quantum Networking, Linux &amp; NOC</h3></div>
+              <div class="cap-chips">
+                <span>OpenSSL 3.5 (ML-KEM / ML-DSA)</span><span>strongSwan 6</span><span>WireGuard PSK</span>
+                <span>MikroTik RouterOS 7</span><span>Debian / Ubuntu Linux</span><span>GPON / OLT (ZTE, Softel)</span>
+                <span>Proxmox</span><span>Docker Compose</span><span>Zabbix FCAPS</span><span>Grafana</span><span>Cisco CCNA</span>
+              </div>
+            </div>
+
+            <div class="cap-box reveal-up">
+              <div class="cap-top"><span class="cap-code">SYS.03</span><h3>Software, Edge AI &amp; Geospatial</h3></div>
+              <div class="cap-chips">
+                <span>C / C++</span><span>Python</span><span>C# (.NET)</span><span>TypeScript / JS</span><span>x86 MASM</span>
+                <span>TFLite Micro (INT8)</span><span>React / Next.js</span><span>FastAPI</span><span>PostgreSQL</span>
+                <span>MATLAB / Octave</span><span>Google Earth Engine</span><span>Leaflet 2D/3D</span><span>LaTeX IEEEtran</span>
+              </div>
             </div>
           </div>
+
+          <aside class="credentials-panel reveal-up">
+            <div class="cred-block">
+              <span class="cap-code">ACADEMICS</span>
+              <div class="edu-entry">
+                <h4>B.Sc. Electronics Engineering (Telecom &amp; Networks)</h4>
+                <p>Universidad Mayor de San Andrés (UMSA) · La Paz, Bolivia</p>
+                <small>2021 – 2026/2027 · Capstone: IEC 61724-1 Industrial PV Monitoring</small>
+              </div>
+              <div class="edu-entry">
+                <h4>Higher Technician in Industrial Informatics</h4>
+                <p>Instituto Tecnológico E.I.S. "Pedro Domingo Murillo"</p>
+                <small>2022 – 2024 · La Paz, Bolivia</small>
+              </div>
+            </div>
+
+            <div class="cred-block">
+              <span class="cap-code">RECOGNITION &amp; CERTIFICATIONS</span>
+              <ul class="award-ul">
+                <li><strong>Top 2 Worldwide</strong> — IEEE HardwAIre Challenge 2026 (<em>GlacioGuard</em>)</li>
+                <li><strong>Galactic Problem Solver</strong> — NASA Space Apps Challenge</li>
+                <li><strong>70h STEM Robotics Mentor</strong> — IEEE TryEngineering · Speaker, IEEE RAS</li>
+                <li><strong>Cisco Networking Academy</strong> — CCNA Intro, Switching &amp; Wireless, Cybersecurity</li>
+                <li><strong>Internet Society &amp; Microsoft</strong> — Internet Governance, LAN/Wi-Fi/DNS, Software Dev Foundations</li>
+              </ul>
+            </div>
+
+            <div class="cred-block lang-strip">
+              <span><strong>SPANISH</strong> Native</span>
+              <span><strong>ENGLISH</strong> B2 Technical &amp; Academic</span>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- Skills -->
-    <section id="skills" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-tag">Capabilities</span>
-          <h2>Technical Skills Matrix</h2>
-        </div>
+    <!-- ==================== 05. CONTACT SIGNAL ==================== -->
+    <section id="contact" class="section contact-section" data-section="05 · OPEN CHANNEL">
+      <div class="wrap contact-inner reveal-up">
+        <span class="sec-num">04 / ESTABLISH LINK</span>
+        <h2 class="contact-giant">LET'S BUILD<br />SOMETHING <span>REAL</span><span class="accent-dot">.</span></h2>
+        <p class="contact-copy">
+          Available for graduate research internships, fellowships, RF/embedded hardware R&amp;D, and resilient network engineering collaborations worldwide.
+        </p>
 
-        <div class="skills-grid">
-          <div class="skill-card">
-            <h3>Embedded &amp; RF Hardware</h3>
-            <ul>
-              <li>STM32 (L4 / G4 / F1), FreeRTOS, STM32CubeHAL</li>
-              <li>ESP32 / ESP-IDF, Arduino, PIC Assembly</li>
-              <li>KiCad 8/9 (4-layer RF &amp; Industrial Carrier PCBs)</li>
-              <li>ANSYS HFSS, Touchstone S-Parameters, VHDL / Verilog</li>
-              <li>LoRa SX1276, Modbus RTU/TCP, RS-485, I2C, SPI, UART</li>
-            </ul>
-          </div>
-
-          <div class="skill-card">
-            <h3>Networking, Linux &amp; Security</h3>
-            <ul>
-              <li>Linux Server Administration (Debian / Ubuntu)</li>
-              <li>MikroTik RouterOS, VLANs, Routing, QoS, VPN, NAT</li>
-              <li>Post-Quantum Crypto: OpenSSL 3.5, strongSwan 6, WireGuard</li>
-              <li>GPON / OLT NOC Operations (ZTE C300/TITAN, Softel)</li>
-              <li>Docker, Proxmox, Zabbix (FCAPS), Grafana, Hardening</li>
-            </ul>
-          </div>
-
-          <div class="skill-card">
-            <h3>Programming &amp; Full-Stack</h3>
-            <ul>
-              <li>C, C++, Python, C# (.NET), x86 MASM Assembly</li>
-              <li>TypeScript, JavaScript, React, Next.js, Vite</li>
-              <li>FastAPI, Node.js REST APIs, PostgreSQL, MySQL, SQL</li>
-              <li>MATLAB / Octave, Simulink, LaTeX (IEEEtran)</li>
-              <li>Git, CMake, Ninja, Playwright, Unit &amp; Integration Testing</li>
-            </ul>
-          </div>
-
-          <div class="skill-card">
-            <h3>Edge AI &amp; Geospatial</h3>
-            <ul>
-              <li>TinyML / TensorFlow Lite Micro (INT8 Quantization)</li>
-              <li>1D-CNN Autoencoders for MCU Anomaly Detection</li>
-              <li>scikit-learn, NumPy, SciPy, Matplotlib, Jupyter</li>
-              <li>Google Earth Engine (Sentinel-1 SAR &amp; Sentinel-2)</li>
-              <li>Leaflet 2D/3D Geospatial Mapping &amp; GeoJSON Pipelines</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Education & Honors -->
-    <section id="education" class="section">
-      <div class="container edu-grid">
-        <div>
-          <div class="section-head">
-            <span class="section-tag">Academics</span>
-            <h2>Education</h2>
-          </div>
-          <div class="edu-card">
-            <h3>B.Sc. in Electronics Engineering (Telecommunications &amp; Networks)</h3>
-            <p class="edu-org">Universidad Mayor de San Andrés (UMSA) · La Paz, Bolivia</p>
-            <p class="edu-meta">2021 – 2026/2027 (Thesis Stage: IEC 61724-1 Industrial PV Monitoring Platform)</p>
-          </div>
-          <div class="edu-card">
-            <h3>Higher Technician in Industrial Informatics</h3>
-            <p class="edu-org">Instituto Tecnológico E.I.S. "Pedro Domingo Murillo" · La Paz, Bolivia</p>
-            <p class="edu-meta">2022 – 2024</p>
-          </div>
-          <div class="edu-card">
-            <h3>Languages</h3>
-            <p class="edu-meta"><strong>Spanish:</strong> Native &nbsp;·&nbsp; <strong>English:</strong> Upper-Intermediate (B2) — Technical &amp; Academic</p>
-          </div>
-        </div>
-
-        <div>
-          <div class="section-head">
-            <span class="section-tag">Honors &amp; Credentials</span>
-            <h2>Awards, Leadership &amp; Certifications</h2>
-          </div>
-          <ul class="honors-list">
-            <li><strong>Top 2 Worldwide — IEEE HardwAIre Challenge 2026:</strong> Global finalist representing Bolivia with <em>GlacioGuard</em> TinyML glacier telemetry.</li>
-            <li><strong>NASA Space Apps Challenge:</strong> Recognized as <em>Galactic Problem Solver</em>.</li>
-            <li><strong>IEEE TryEngineering Mentor:</strong> 70 hours of hands-on educational robotics workshops.</li>
-            <li><strong>IEEE RAS &amp; Young Professionals Speaker:</strong> Automated control systems for agricultural applications.</li>
-            <li><strong>Cisco Networking Academy:</strong> CCNA Introduction to Networks · CCNA Switching &amp; Wireless Essentials · Introduction to Cybersecurity.</li>
-            <li><strong>Internet Society Foundation &amp; Microsoft:</strong> Internet Governance, LAN/Wi-Fi &amp; Authoritative DNS; Professional Foundations of Software Development.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="section section-alt">
-      <div class="container contact-box">
-        <span class="section-tag">Connect</span>
-        <h2>Open to Research Collaborations, Fellowships &amp; Engineering Roles</h2>
-        <p>Interested in RF/antenna systems, embedded TinyML hardware, post-quantum networking, or industrial IoT? Reach out through any of the verified professional channels below.</p>
-        <div class="hero-actions center-actions">
-          <a href="mailto:iamendoza@ieee.org" class="btn btn-primary">iamendoza@ieee.org</a>
-          <a href="https://github.com/alejandrodock" target="_blank" rel="noopener" class="btn btn-ghost">github.com/alejandrodock</a>
-          <a href="https://www.linkedin.com/in/iamendoza1" target="_blank" rel="noopener" class="btn btn-ghost">linkedin.com/in/iamendoza1</a>
-          <a href="https://orcid.org/0009-0004-7406-1778" target="_blank" rel="noopener" class="btn btn-ghost">ORCID 0009-0004-7406-1778</a>
+        <div class="contact-links">
+          <button class="big-link" id="copyEmailFooter" data-email="iamendoza@ieee.org" data-magnetic>
+            <span class="bl-label">PRIMARY EMAIL (CLICK TO COPY)</span>
+            <span class="bl-val" id="copyEmailFooterText">iamendoza@ieee.org</span>
+          </button>
+          <a class="big-link" href="https://github.com/alejandrodock" target="_blank" rel="noopener" data-magnetic>
+            <span class="bl-label">OPEN-SOURCE CODE</span>
+            <span class="bl-val">github.com/alejandrodock ↗</span>
+          </a>
+          <a class="big-link" href="https://www.linkedin.com/in/iamendoza1" target="_blank" rel="noopener" data-magnetic>
+            <span class="bl-label">PROFESSIONAL NETWORK</span>
+            <span class="bl-val">linkedin.com/in/iamendoza1 ↗</span>
+          </a>
+          <a class="big-link" href="https://orcid.org/0009-0004-7406-1778" target="_blank" rel="noopener" data-magnetic>
+            <span class="bl-label">ACADEMIC RECORD</span>
+            <span class="bl-val">ORCID 0009-0004-7406-1778 ↗</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>&copy; 2026 Ivan Alejandro Mendoza Mendoza · Released under the MIT License</span>
-      <span>Built with semantic HTML, CSS &amp; vanilla JS · Hosted on GitHub Pages</span>
+    <div class="wrap footer-row">
+      <span>© 2026 IVAN ALEJANDRO MENDOZA MENDOZA · MIT LICENSE</span>
+      <span>LA PAZ, BOLIVIA · BUILT WITHOUT FRAMEWORKS · PRESS <kbd>⌘K</kbd> TO NAVIGATE</span>
     </div>
   </footer>
+
+  <!-- ==================== PROJECT QUICK-INSPECT MODAL ==================== -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <button class="modal-close" id="modalClose" aria-label="Close inspection modal">ESC ✕</button>
+      <div class="modal-media" id="modalMediaWrap">
+        <img id="modalImg" src="" alt="" />
+        <div class="modal-gallery" id="modalGallery"></div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span class="modal-badge" id="modalBadge"></span>
+          <span class="modal-domain" id="modalDomain"></span>
+        </div>
+        <h3 id="modalTitle"></h3>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-specs" id="modalSpecs"></div>
+        <div class="modal-tags" id="modalTags"></div>
+        <div class="modal-actions">
+          <a id="modalRepoUrl" href="#" target="_blank" rel="noopener" class="btn-brutal btn-vermilion">OPEN GITHUB REPOSITORY ↗</a>
+          <button class="btn-brutal" id="modalCloseBtn">CLOSE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CTRL+K COMMAND PALETTE ==================== -->
+  <div class="cmd-backdrop" id="cmdModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="cmd-box">
+      <div class="cmd-input-row">
+        <span class="cmd-prompt">&gt;_</span>
+        <input type="text" id="cmdInput" placeholder="Search 14 repositories, sections, or actions (e.g. STM32, HFSS, PQC, theme)..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
