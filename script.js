@@ -13,9 +13,9 @@ const PROJECTS = [
     category: 'embedded',
     featured: true,
     img: 'assets/glacioguard.png',
-    summary: 'Autonomous Andean glacier thermal monitoring node running 4× 1D-CNN INT8 autoencoders (~1.3 KB Flash) on STM32L432KC paired with an STM32G431KB SX1276 LoRa concentrator.',
+    summary: 'Top 2 Worldwide finalist in the IEEE HardwAIre (Hardware, AI, Research & Training) Challenge 2026: autonomous Andean glacier thermal monitoring node running 4× 1D-CNN INT8 autoencoders (~1.3 KB Flash) on STM32L432KC paired with an STM32G431KB SX1276 LoRa concentrator.',
     specs: [
-      { k: 'RECOGNITION', v: 'Top 2 Worldwide (2026)' },
+      { k: 'RECOGNITION', v: 'Top 2 Worldwide · IEEE HardwAIre (2026)' },
       { k: 'EDGE AI MODEL', v: '4× 1D-CNN INT8 (652 params)' },
       { k: 'RF LINK', v: 'LoRa 915 MHz · SF12 · +20 dBm' }
     ],
