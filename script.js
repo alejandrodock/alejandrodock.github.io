@@ -78,6 +78,46 @@ const PROJECTS = [
   },
   {
     id: '05',
+    slug: 'robotics-computer-vision-esp32-labs',
+    title: 'Robotics, Computer Vision & ESP32 Labs',
+    badge: '4-DOF MEDIAPIPE ARM · ROVER',
+    domain: 'ROBOTICS · OPENCV · ESP32 BT',
+    category: 'embedded',
+    featured: false,
+    img: 'assets/robotics-arm.jpg',
+    gallery: [
+      { label: '01 · 4-DOF GESTURE ARM', src: 'assets/robotics-arm.jpg' },
+      { label: '02 · SERVO WIRING', src: 'assets/robotics-arm-circuit.png' },
+      { label: '03 · L298N ROVER', src: 'assets/robotics-rover.png' }
+    ],
+    summary: 'Real-time MediaPipe 3D hand-gesture 4-DOF robotic arm and L298N rover over ESP32 Bluetooth SPP, plus OpenCV shape detection, quadrature encoder odometry, and ultrasonic maze solver.',
+    specs: [
+      { k: 'MANIPULATOR', v: '4-DOF ESP32 + 5 s Failsafe' },
+      { k: 'COMPUTER VISION', v: 'MediaPipe 21-pt + OpenCV' },
+      { k: 'AUTONOMY', v: 'Encoders · Ultrasonic Maze' }
+    ],
+    tags: ['Python', 'OpenCV', 'MediaPipe', 'ESP32', 'Bluetooth SPP']
+  },
+  {
+    id: '06',
+    slug: 'smart-greenhouse-pid-esp32-csharp',
+    title: 'Smart Greenhouse PID & Weather Telemetry',
+    badge: 'ESP32 · FIREBASE · C# MVC',
+    domain: 'IOT · INDUSTRIAL INFORMATICS',
+    category: 'embedded',
+    featured: false,
+    img: null,
+    codeSnippet: 'ESP32 (AHT20/BMP280/TEMT6000/MQ135) ──► Firebase RTDB ◄──► C# .NET MVC + SQL',
+    summary: 'End-to-end IoT greenhouse & weather telemetry platform pairing ESP32 atmospheric/luminosity/gas sensor firmware and servo louver control with C# .NET WinForms MVC & SQL Server supervision.',
+    specs: [
+      { k: 'SENSORS', v: 'AHT20 · BMP280 · TEMT6000 · MQ135' },
+      { k: 'CLOUD SYNC', v: 'Firebase RTDB · Setpoints' },
+      { k: 'SUPERVISION', v: 'C# .NET MVC · SQL Server RBAC' }
+    ],
+    tags: ['ESP32', 'Firebase RTDB', 'C# .NET', 'SQL Server', 'MVC']
+  },
+  {
+    id: '07',
     slug: 'noc-olt-fast-launcher',
     title: 'NOC OLT Fast Launcher (.NET GPON Engine)',
     badge: 'TELECOM NOC AUTOMATION',
@@ -94,7 +134,7 @@ const PROJECTS = [
     tags: ['C# .NET', 'GPON OLT', 'ZTE / Softel', 'DPAPI', 'WinForms']
   },
   {
-    id: '06',
+    id: '08',
     slug: 'geoalerta-bolivia-mining-monitor',
     title: 'GeoAlerta Bolivia — Mining & Alert Platform',
     badge: 'GOLD4GOOD HACKATHON 2026',
@@ -111,7 +151,7 @@ const PROJECTS = [
     tags: ['React/TS', 'FastAPI', 'Google Earth Engine', 'Leaflet 3D']
   },
   {
-    id: '07',
+    id: '09',
     slug: 'raphi-nasa-air-quality-explorer',
     title: 'Raphi — NASA Air Quality Explorer',
     badge: 'NASA SPACE APPS · GALACTIC SOLVER',
@@ -128,7 +168,7 @@ const PROJECTS = [
     tags: ['React 18', 'TypeScript', 'Tailwind CSS', 'Leaflet']
   },
   {
-    id: '08',
+    id: '10',
     slug: 'telecom-dsp-engineering-labs',
     title: 'Telecommunications, DSP & Control Labs',
     badge: '126 CURATED MODULES',
@@ -149,7 +189,7 @@ const PROJECTS = [
     tags: ['Python', 'MATLAB', 'React', 'DSP', 'SDH / HDB3']
   },
   {
-    id: '09',
+    id: '11',
     slug: 'ulog-logistics-management-ui',
     title: 'ULOG — Logistics & Dispatch Console',
     badge: 'REACT 19 · VITE 7',
@@ -166,7 +206,43 @@ const PROJECTS = [
     tags: ['React 19', 'Vite 7', 'React Router 7', 'CSS Modules']
   },
   {
-    id: '10',
+    id: '12',
+    slug: 'android-esp32-iot-mobile-labs',
+    title: 'Android Studio & ESP32 IoT Mobile Suite',
+    badge: 'JAVA ANDROID · ESP32 REST',
+    domain: 'MOBILE IOT · SQLITE · FIREBASE',
+    category: 'embedded',
+    featured: false,
+    img: null,
+    codeSnippet: 'Android Java (5-Tab ViewPager) ◄──HTTP JSON:80──► ESP32 4-Relay + DHT11/MQ135',
+    summary: 'Native Java Android greenhouse monitoring & 4-relay actuator client talking to an ESP32 HTTP REST server, plus SQLite CRUD, SharedPreferences, and internal storage labs.',
+    specs: [
+      { k: 'MOBILE UI', v: 'Java · 5-Tab ViewPager · Alerts' },
+      { k: 'ESP32 API', v: 'REST :80 · 4 Relay Outputs' },
+      { k: 'PERSISTENCE', v: 'SQLite · Firebase · SharedPrefs' }
+    ],
+    tags: ['Android Java', 'ESP32 REST', 'SQLite', 'Firebase']
+  },
+  {
+    id: '13',
+    slug: 'industrial-automation-plc-arduino-labs',
+    title: 'Industrial Automation, PLC & Control Labs',
+    badge: 'OMRON · CROUZET · PROTEUS',
+    domain: 'PLC · GRAFCET · LADDER · HMI',
+    category: 'embedded',
+    featured: false,
+    img: null,
+    codeSnippet: 'Crouzet Millenium (.pm3) · Omron CX-Programmer (.cxp/.IPP) · Arduino + Proteus',
+    summary: 'Industrial PLC programming in GRAFCET (Crouzet Millenium 3) and Ladder + HMI (Omron CX-One), interrupt/temperature controllers on Arduino/ESP32, and Proteus ISIS simulations.',
+    specs: [
+      { k: 'PLC SUITES', v: 'Omron CX-One · Millenium 3' },
+      { k: 'HMI & LOGIC', v: 'Ladder · GRAFCET · .IPP HMI' },
+      { k: 'SIMULATION', v: 'Arduino/ESP32 + Proteus ISIS' }
+    ],
+    tags: ['Omron PLC', 'Crouzet GRAFCET', 'Ladder Logic', 'Proteus']
+  },
+  {
+    id: '14',
     slug: 'esp32-aws-iot-telemetry-dashboard',
     title: 'ESP32 AWS IoT Core Telemetry Dashboard',
     badge: 'MQTT mTLS :8883',
@@ -183,7 +259,7 @@ const PROJECTS = [
     tags: ['ESP32', 'AWS IoT Core', 'MQTT mTLS', 'React']
   },
   {
-    id: '11',
+    id: '15',
     slug: 'stm32-bluepill-hal-starter',
     title: 'STM32 Blue Pill CubeHAL Starter Labs',
     badge: 'ARM CORTEX-M3 · SWD',
@@ -200,7 +276,61 @@ const PROJECTS = [
     tags: ['STM32F103', 'STM32CubeHAL', 'Embedded C', 'CMake']
   },
   {
-    id: '12',
+    id: '16',
+    slug: 'fullstack-web-django-php-labs',
+    title: 'Full-Stack Web Labs (Django REST + PHP)',
+    badge: 'DJANGO · REACT · PHP/MYSQL',
+    domain: 'FULL-STACK WEB · REST API',
+    category: 'web',
+    featured: false,
+    img: null,
+    codeSnippet: 'React/Vite SPA ◄──Axios REST──► Django DRF | PHP PDO + MySQL | HTML5/SCSS',
+    summary: 'Decoupled Django REST Framework + React/Vite Tasks CRUD application, PHP PDO + MySQL modal/reporting portals, Firebase RTDB demo, and HTML5/SCSS/LESS frontend showcase.',
+    specs: [
+      { k: 'PYTHON STACK', v: 'Django REST + React/Vite' },
+      { k: 'PHP STACK', v: 'PHP PDO · MySQL · Firebase' },
+      { k: 'FRONTEND', v: 'HTML5 · SCSS · LESS · JS' }
+    ],
+    tags: ['Django REST', 'React/Vite', 'PHP PDO', 'MySQL', 'SCSS']
+  },
+  {
+    id: '17',
+    slug: 'enterprise-csharp-sqlserver-systems',
+    title: 'Enterprise .NET MVC & SQL Server Systems',
+    badge: 'T-SQL · .NET MVC · TKINTER',
+    domain: 'DATABASES · DESKTOP SYSTEMS',
+    category: 'labs',
+    featured: false,
+    img: null,
+    codeSnippet: 'WinForms MVC (VISTA/CTRL/MODELO) ◄──► SQL Server Stored Procs & UDFs | Tkinter',
+    summary: 'Three-layer .NET MVC desktop information systems (login, CRUD, reporting), Academic Management SQL schema, advanced T-SQL stored procedures & UDFs, and Python Tkinter SQLite catalog.',
+    specs: [
+      { k: 'DATABASE', v: 'SQL Server Stored Procs & UDFs' },
+      { k: 'ARCHITECTURE', v: '3-Layer .NET MVC + Reports' },
+      { k: 'PYTHON GUI', v: 'Tkinter + SQLite DAO Catalog' }
+    ],
+    tags: ['SQL Server', 'T-SQL', '.NET MVC', 'VB.NET', 'Tkinter']
+  },
+  {
+    id: '18',
+    slug: 'cisco-packet-tracer-network-labs',
+    title: 'Cisco Packet Tracer Network Topologies',
+    badge: '7 .PKT TOPOLOGIES · CCNA',
+    domain: 'SWITCHING · VLAN/VTP · DHCP',
+    category: 'network',
+    featured: false,
+    img: null,
+    codeSnippet: 'LAN Topologies · Coaxial · Multi-Host ICMP · DHCP · IoT · IEEE 802.1Q VLAN/VTP',
+    summary: 'Seven Cisco Packet Tracer (.pkt) topologies spanning LAN foundations, hybrid coaxial links, IPv4 routing/ICMP, centralized DHCP pools, smart IoT automation, and VLAN/VTP switching.',
+    specs: [
+      { k: 'SWITCHING', v: 'IEEE 802.1Q VLANs & VTP' },
+      { k: 'SERVICES', v: 'DHCP Pools · Smart IoT Net' },
+      { k: 'FORMAT', v: '7 Ready-to-Open .pkt Labs' }
+    ],
+    tags: ['Cisco Packet Tracer', 'VLAN / VTP', 'DHCP', 'IPv4 Routing']
+  },
+  {
+    id: '19',
     slug: 'digital-logic-fpga-hdl-labs',
     title: 'Digital Logic & FPGA HDL Laboratories',
     badge: '187 RTL SOURCES',
@@ -218,7 +348,7 @@ const PROJECTS = [
     tags: ['VHDL', 'Verilog', 'FPGA', 'ALU', 'FSM']
   },
   {
-    id: '13',
+    id: '20',
     slug: 'computer-systems-x86-assembly-labs',
     title: 'Computer Systems & x86 MASM Assembly',
     badge: '122 LOW-LEVEL MODULES',
@@ -236,15 +366,15 @@ const PROJECTS = [
     tags: ['x86 MASM', '8087 FPU', 'C', 'ncurses', 'SDL2']
   },
   {
-    id: '14',
+    id: '21',
     slug: 'algorithms-numerical-methods-labs',
-    title: 'Algorithms & Numerical Methods Labs',
-    badge: '173 SOURCE FILES',
+    title: 'Algorithms, Data Structures & Numerical Labs',
+    badge: '190+ SOURCE FILES',
     domain: 'C++ · JAVA · PYTHON · MATLAB',
     category: 'labs',
     featured: false,
     img: 'assets/numerical.png',
-    summary: 'Foundational algorithms, data structures, OOP, and numerical analysis labs: LU factorization, Gauss-Seidel, Bisection, False Position, Gaussian Quadrature, linked lists/trees, and KiCad PCB.',
+    summary: 'Algorithms, Java/C++ data structures (stacks, circular queues, doubly circular linked lists, trees), OOP, numerical analysis (LU, Gauss-Seidel, Bisection, Quadrature), and KiCad PCB.',
     specs: [
       { k: 'SOLVERS', v: 'LU · Gauss-Seidel · Bisection' },
       { k: 'STRUCTURES', v: 'Pointers · Queues · Trees' },
